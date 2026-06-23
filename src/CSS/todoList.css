@@ -1,0 +1,26 @@
+table {
+  width: 400px;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+thead {
+  background-color: #4f46e5;
+  color: white;
+}
+th {
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+tbody tr:hover {
+  background-color: #f9fafb;
+  transition: 0.2s;
+}
