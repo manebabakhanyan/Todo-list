@@ -29,11 +29,18 @@ function App() {
       ),
     );
   };
+  const deleteTodo = (id: number): void => {
+    setTodos(todos.filter((el) => id != el.id));
+  };
   return (
     <>
       <div className="container">
         <TodoForm add={addTodo} />
-        <TodoList todos={todos} completedTodo={completedTodo} />
+        <TodoList
+          todos={todos}
+          completedTodo={completedTodo}
+          deleteTodo={deleteTodo}
+        />
       </div>
     </>
   );

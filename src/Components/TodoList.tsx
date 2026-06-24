@@ -1,10 +1,12 @@
 import { Todo } from "../Types/todo";
 import "../CSS/todoList.css";
+import DeleteTodo from "./DeleteTodo";
 interface TodoList {
   todos: Todo[];
   completedTodo: (id: number) => void;
+  deleteTodo:(id:number) => void
 }
-export default function TodoList({ todos, completedTodo }: TodoList) {
+export default function TodoList({ todos, completedTodo, deleteTodo }: TodoList) {
   return (
     <div>
       <table>
@@ -12,6 +14,7 @@ export default function TodoList({ todos, completedTodo }: TodoList) {
           <tr>
             <th>Action</th>
             <th>Completed</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -24,6 +27,9 @@ export default function TodoList({ todos, completedTodo }: TodoList) {
                   checked={todo.completed}
                   onChange={() => completedTodo(todo.id)}
                 />
+              </td>
+              <td>
+                <DeleteTodo id={todo.id} deleteTodo={deleteTodo} />
               </td>
             </tr>
           ))}
