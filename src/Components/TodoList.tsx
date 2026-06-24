@@ -4,9 +4,13 @@ import DeleteTodo from "./DeleteTodo";
 interface TodoList {
   todos: Todo[];
   completedTodo: (id: number) => void;
-  deleteTodo:(id:number) => void
+  deleteTodo: (id: number) => void;
 }
-export default function TodoList({ todos, completedTodo, deleteTodo }: TodoList) {
+export default function TodoList({
+  todos,
+  completedTodo,
+  deleteTodo,
+}: TodoList) {
   return (
     <div>
       <table>
@@ -20,7 +24,13 @@ export default function TodoList({ todos, completedTodo, deleteTodo }: TodoList)
         <tbody>
           {todos.map((todo) => (
             <tr key={todo.id}>
-              <td>{todo.text}</td>
+              <td
+                style={{
+                  textDecoration: todo.completed ? "line-through" : "none",
+                }}
+              >
+                {todo.text}
+              </td>
               <td>
                 <input
                   type="checkbox"
